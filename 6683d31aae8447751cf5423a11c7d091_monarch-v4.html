@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monarch Media | Social Media & Digital Growth</title>
+<meta name="description" content="Monarch Media. Strategic content, stronger presence, measurable growth. Brand and digital growth packages for businesses that want to stand out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0a211a;
+    --green-2:#153a2f;
+    --green-3:#0e2c23;
+    --gold:#c8a96e;
+    --gold-soft:#e6d7b4;
+    --cream:#f4f0e8;
+    --paper:#fbf9f4;
+    --ink:#0a211a;
+    --muted:#6b7975;
+    --line:rgba(200,169,110,.45);
+    --line-dark:#e6e0d0;
+    --font:'Inter','DejaVu Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--green);color:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  .wrap{width:min(1160px,92%);margin:0 auto}
+  .caps{text-transform:uppercase;letter-spacing:.28em;font-size:.72rem;font-weight:600}
+  .gold{color:var(--gold)}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:22px 0;transition:.35s}
+  nav.solid{background:rgba(10,33,26,.94);backdrop-filter:blur(10px);padding:14px 0;border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;flex-direction:column;line-height:1}
+  .logo b{font-size:1.35rem;font-weight:800;letter-spacing:.14em;color:var(--cream)}
+  .logo span{font-size:.58rem;letter-spacing:.55em;color:var(--gold-soft);margin-top:6px;padding-left:2px}
+  .menu{display:flex;gap:34px;align-items:center}
+  .menu a{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--gold-soft);transition:.25s;position:relative}
+  .menu a:hover{color:var(--cream)}
+  .menu a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--gold);transition:.3s}
+  .menu a:hover::after{width:100%}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:15px 30px;border:1px solid var(--gold);color:var(--gold);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;transition:.3s;background:transparent;cursor:pointer;font-family:var(--font)}
+  .btn:hover{background:var(--gold);color:var(--green)}
+  .btn.fill{background:var(--gold);color:var(--green)}
+  .btn.fill:hover{background:var(--cream);border-color:var(--cream)}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:30px;height:20px;position:relative}
+  .burger i{position:absolute;left:0;width:100%;height:1.5px;background:var(--gold);transition:.3s}
+  .burger i:nth-child(1){top:0}.burger i:nth-child(2){top:9px}.burger i:nth-child(3){top:18px}
+  .burger.open i:nth-child(1){top:9px;transform:rotate(45deg)}
+  .burger.open i:nth-child(2){opacity:0}
+  .burger.open i:nth-child(3){top:9px;transform:rotate(-45deg)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:130px 0 90px;position:relative}
+  .hero::before{content:"";position:absolute;inset:26px;border:1px solid var(--line);pointer-events:none}
+  .frame{width:min(920px,86%);border:1px solid var(--gold);padding:92px 40px;text-align:center;position:relative;margin:0 auto}
+  .frame .brand{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;letter-spacing:.06em;color:var(--cream);line-height:1}
+  .frame .sub{letter-spacing:.7em;font-size:.78rem;color:var(--gold-soft);margin-top:14px;padding-left:.7em}
+  .frame h1{font-size:clamp(1.35rem,3vw,2rem);font-weight:400;letter-spacing:.08em;margin:64px 0 36px;line-height:1.5;color:var(--cream)}
+  .frame .tag{color:var(--gold-soft);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;line-height:2}
+  .frame .tag em{font-style:normal;display:inline-block;margin:0 6px}
+  .hero-cta{display:flex;gap:16px;justify-content:center;margin-top:58px;flex-wrap:wrap}
+
+  /* 3 PILLARS STRIP */
+  .strip{width:min(920px,86%);margin:34px auto 0;background:var(--cream);color:var(--ink)}
+  .strip div{display:grid;grid-template-columns:70px 170px 1fr;align-items:center;padding:22px 28px;border-bottom:1px solid var(--line-dark)}
+  .strip div:last-child{border:0}
+  .strip .n{color:var(--gold);font-weight:700;font-size:.8rem;letter-spacing:.08em}
+  .strip b{font-size:.78rem;letter-spacing:.14em;font-weight:800}
+  .strip p{color:var(--muted);font-size:.88rem}
+
+  /* SECTIONS */
+  section{position:relative}
+  .sec{padding:130px 0}
+  .head{margin-bottom:70px;max-width:760px}
+  .head .caps{color:var(--gold);margin-bottom:20px;display:block}
+  .head h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+  .head p{margin-top:22px;color:var(--gold-soft);font-size:1.02rem;max-width:560px}
+  .light{background:var(--paper);color:var(--ink)}
+  .light .head p{color:var(--muted)}
+  .cream{background:var(--cream);color:var(--ink)}
+  .cream .head p{color:var(--muted)}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr;gap:0;align-items:start;max-width:820px}
+  .about-grid p{color:var(--muted);margin-bottom:20px;font-size:1.02rem}
+  .about-grid p.lead{color:var(--ink);font-size:1.28rem;line-height:1.55;font-weight:500}
+
+  /* SERVICES */
+  .services{background:var(--green)}
+  .svc-list{border-top:1px solid var(--line)}
+  .svc{display:grid;grid-template-columns:90px 280px 1fr 40px;gap:20px;align-items:center;padding:38px 6px;border-bottom:1px solid var(--line);transition:.35s;cursor:default}
+  .svc:hover{background:var(--green-3);padding-left:22px}
+  .svc .n{color:var(--gold);font-weight:700;letter-spacing:.1em;font-size:.85rem}
+  .svc h3{font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+  .svc p{color:var(--gold-soft);font-size:.95rem;max-width:520px}
+  .svc .arrow{color:var(--gold);font-size:1.3rem;transition:.3s;text-align:right}
+  .svc:hover .arrow{transform:translateX(6px)}
+
+  /* PACKAGES */
+  .pkgs{display:grid;gap:26px}
+  .pkg{border:1px solid var(--line-dark);background:var(--paper);overflow:hidden;transition:.35s}
+  .pkg:hover{box-shadow:0 26px 60px -30px rgba(10,33,26,.45);transform:translateY(-3px)}
+  .pkg-h{display:flex;justify-content:space-between;align-items:center;padding:28px 36px;background:var(--green);color:var(--cream)}
+  .pkg.mid .pkg-h{background:var(--green-2)}
+  .pkg-h h3{font-size:1.35rem;font-weight:800;letter-spacing:.08em}
+  .pkg-h .price{font-size:2.1rem;font-weight:800;color:var(--gold-soft);letter-spacing:-.01em}
+  .pkg-h .price small{font-size:.7rem;letter-spacing:.2em;color:var(--gold);margin-left:8px;font-weight:600}
+  .pkg-d{padding:16px 36px;background:var(--cream);color:var(--muted);font-size:.92rem;border-bottom:1px solid var(--line-dark)}
+  .pkg ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 40px;padding:26px 36px 34px}
+  .pkg li{padding:9px 0 9px 28px;position:relative;font-size:.95rem;color:var(--ink)}
+  .pkg li::before{content:"\2713";position:absolute;left:0;color:var(--gold);font-weight:700}
+  .pkg .badge{position:absolute;top:0;right:0}
+  .pkg-f{padding:0 36px 32px}
+  .note{margin-top:34px;border:1px solid var(--gold);background:var(--cream);padding:22px 28px;color:var(--muted);font-size:.86rem}
+  .note b{display:block;letter-spacing:.2em;font-size:.68rem;color:var(--ink);margin-bottom:6px}
+
+  /* PROCESS */
+  .proc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .proc div{padding:42px 28px 12px 0;border-right:1px solid var(--line);padding-left:28px}
+  .proc div:first-child{padding-left:0}
+  .proc div:last-child{border:0}
+  .proc .n{color:var(--gold);font-weight:800;font-size:2.6rem;line-height:1}
+  .proc h4{margin:20px 0 10px;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
+  .proc p{color:var(--gold-soft);font-size:.9rem}
+
+  /* WHY */
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line-dark);background:var(--paper)}
+  .why div{padding:46px 34px;border-right:1px solid var(--line-dark)}
+  .why div:last-child{border:0}
+  .why .n{color:var(--gold);font-weight:700;font-size:.8rem;letter-spacing:.14em}
+  .why h4{margin:18px 0 12px;font-size:1.05rem;font-weight:800;letter-spacing:.04em}
+  .why p{color:var(--muted);font-size:.92rem}
+
+  /* CTA */
+  .cta{padding:120px 0;text-align:center;position:relative}
+  .cta .frame{padding:84px 40px}
+  .cta h2{font-size:clamp(1.8rem,4vw,2.9rem);font-weight:800;line-height:1.2}
+  .cta p{color:var(--gold-soft);margin:22px auto 40px;max-width:520px}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:80px}
+  .c-info p{color:var(--muted);margin-bottom:34px}
+  .c-item{padding:22px 0;border-top:1px solid var(--line-dark)}
+  .c-item:last-child{border-bottom:1px solid var(--line-dark)}
+  .c-item span{display:block;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px}
+  .c-item a,.c-item b{font-size:1.08rem;font-weight:600;color:var(--ink)}
+  form{display:grid;gap:22px}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  label{display:block;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+  input,select,textarea{width:100%;padding:15px 16px;border:1px solid var(--line-dark);background:var(--paper);font-family:var(--font);font-size:.95rem;color:var(--ink);outline:none;transition:.25s;border-radius:0}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold);background:#fff}
+  textarea{min-height:130px;resize:vertical}
+  .ok{display:none;border:1px solid var(--gold);padding:18px 22px;background:var(--cream);color:var(--green-2);font-weight:600;font-size:.92rem}
+
+  /* FOOTER */
+  footer{background:var(--green);border-top:1px solid var(--line);padding:70px 0 34px}
+  .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:60px;padding-bottom:50px;border-bottom:1px solid var(--line)}
+  .f-grid p{color:var(--gold-soft);font-size:.9rem;margin-top:18px;max-width:340px}
+  .f-grid h5{font-size:.68rem;letter-spacing:.28em;color:var(--gold);margin-bottom:20px;text-transform:uppercase}
+  .f-grid a{display:block;color:var(--gold-soft);font-size:.9rem;padding:5px 0;transition:.25s}
+  .f-grid a:hover{color:var(--cream);padding-left:6px}
+  .f-bot{display:flex;justify-content:space-between;padding-top:28px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(230,215,180,.6)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+  .rv.in{opacity:1;transform:none}
+
+  /* WhatsApp float */
+
+  .wa-wrap{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  .wa{border:1px solid var(--gold);background:var(--green);display:flex;align-items:center;justify-content:center;width:58px;height:58px;cursor:pointer;transition:.3s;padding:0}
+  .wa:hover{background:var(--gold)}
+  .wa svg{width:26px;height:26px;fill:var(--gold);transition:.3s}
+  .wa:hover svg{fill:var(--green)}
+  .wa-menu{display:none;flex-direction:column;background:var(--green);border:1px solid var(--gold);min-width:196px}
+  .wa-menu.open{display:flex}
+  .wa-menu a{padding:13px 20px;font-size:.78rem;letter-spacing:.14em;color:var(--gold-soft);border-bottom:1px solid rgba(200,169,110,.28);transition:.25s;text-align:center}
+  .wa-menu a:last-child{border-bottom:0}
+  .wa-menu a:hover{background:var(--gold);color:var(--green)}
+
+  @media(max-width:960px){
+    .menu{position:fixed;inset:0;background:var(--green);flex-direction:column;justify-content:center;gap:34px;transform:translateY(-100%);transition:.5s;z-index:-1}
+    .menu.open{transform:none}
+    .menu a{font-size:.9rem}
+    .burger{display:block;z-index:70}
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:50px}
+    .svc{grid-template-columns:60px 1fr 30px;gap:14px}
+    .svc p{grid-column:2/4}
+    .svc .arrow{grid-row:1;grid-column:3}
+    .proc{grid-template-columns:1fr 1fr}
+    .proc div{border-bottom:1px solid var(--line);padding:34px 20px}
+    .proc div:nth-child(2n){border-right:0}
+    .why{grid-template-columns:1fr}
+    .why div{border-right:0;border-bottom:1px solid var(--line-dark)}
+    .f-grid{grid-template-columns:1fr 1fr}
+    .f-grid>div:first-child{grid-column:1/3}
+  }
+  @media(max-width:620px){
+    .sec{padding:84px 0}
+    .frame{padding:62px 20px}
+    .strip div{grid-template-columns:44px 1fr;row-gap:4px;padding:18px}
+    .strip p{grid-column:2}
+    .pkg-h{padding:22px;flex-direction:column;align-items:flex-start;gap:6px}
+    .pkg ul{grid-template-columns:1fr;padding:20px 22px 26px}
+    .pkg-d{padding:14px 22px}
+    .f2{grid-template-columns:1fr}
+    .proc{grid-template-columns:1fr}
+    .proc div{border-right:0}
+    .f-grid{grid-template-columns:1fr}
+    .f-grid>div:first-child{grid-column:auto}
+    .f-bot{flex-direction:column;gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><b>MONARCH</b><span>MEDIA</span></a>
+    <div class="menu" id="menu">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div style="width:100%">
+    <div class="frame rv">
+      <div class="brand">MONARCH</div>
+      <div class="sub">MEDIA</div>
+      <h1>SOCIAL MEDIA &amp;<br>DIGITAL GROWTH</h1>
+      <p class="tag">Strategic content.<em>&bull;</em>Stronger presence.<em>&bull;</em>Measurable growth.</p>
+      <div class="hero-cta">
+        <a href="#packages" class="btn fill">View Packages</a>
+        <a href="#contact" class="btn">Start a Conversation</a>
+      </div>
+    </div>
+    <div class="strip rv">
+      <div><span class="n">01</span><b>CONTENT</b><p>Creative reels, posts and brand-led storytelling.</p></div>
+      <div><span class="n">02</span><b>VISIBILITY</b><p>Consistent presence across relevant digital platforms.</p></div>
+      <div><span class="n">03</span><b>GROWTH</b><p>Campaigns and systems designed to support business growth.</p></div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="sec light" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="rv">
+        <div class="head" style="margin-bottom:34px">
+          <span class="caps">About Monarch Media</span>
+          <h2 style="color:var(--green)">A considered approach to building brands that stand out.</h2>
+        </div>
+        <p class="lead">We are a social media and digital growth studio. We turn a business into a brand people notice, remember and choose.</p>
+        <p>From creative reels and designed posts to Google Business Profile, paid campaigns and WhatsApp automation, every deliverable is planned, consistent and tied to a clear outcome. Your brand, our creative partnership.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="caps">What we do</span>
+      <h2>Everything your brand needs to be seen, trusted and chosen.</h2>
+      <p>Six disciplines, one coordinated system. Clear deliverables and consistent execution.</p>
+    </div>
+    <div class="svc-list">
+      <div class="svc rv"><span class="n">01</span><h3>Reels &amp; Video</h3><p>Creative short-form reels, shot and edited to hold attention and build recall.</p><span class="arrow">&rarr;</span></div>
+      <div class="svc rv"><span class="n">02</span><h3>Posts &amp; Design</h3><p>Static posts, stories, logo and creative designing in one consistent visual language.</p><span class="arrow">&rarr;</span></div>
+      <div class="svc rv"><span class="n">03</span><h3>Platform Management</h3><p>Instagram, Facebook and YouTube managed daily, with community replies handled.</p><span class="arrow">&rarr;</span></div>
+      <div class="svc rv"><span class="n">04</span><h3>Google Presence</h3><p>Google Maps and Business Profile setup and management so local customers find you first.</p><span class="arrow">&rarr;</span></div>
+      <div class="svc rv"><span class="n">05</span><h3>Ads &amp; Influencers</h3><p>Targeted ad campaigns and influencer shoots designed to widen reach and engagement.</p><span class="arrow">&rarr;</span></div>
+      <div class="svc rv"><span class="n">06</span><h3>Website &amp; Automation</h3><p>A professional website, WhatsApp Business setup and automation that supports growth.</p><span class="arrow">&rarr;</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="sec cream" id="packages">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="caps" style="color:var(--gold)">The packages</span>
+      <h2 style="color:var(--green)">Choose your level of growth.</h2>
+      <p>Clear deliverables. Consistent execution. A stronger digital presence.</p>
+    </div>
+    <div class="pkgs">
+      <article class="pkg rv">
+        <div class="pkg-h"><h3>STARTER</h3><div class="price">&#8377;8,000</div></div>
+        <div class="pkg-d">For businesses building a consistent online presence.</div>
+        <ul>
+          <li>6&ndash;8 Reels</li><li>Google Maps Setup</li>
+          <li>8 Static Posts</li><li>Community Replies</li>
+          <li>Instagram + Facebook Management</li><li>Stories + Hashtag Strategy</li>
+          <li>Logo Design + Creative Designing</li>
+        </ul>
+        <div class="pkg-f"><a href="#contact" class="btn" data-pkg="Starter" style="color:var(--green);border-color:var(--green)">Choose Starter</a></div>
+      </article>
+      <article class="pkg mid rv">
+        <div class="pkg-h"><h3>GROWTH</h3><div class="price">&#8377;16,000</div></div>
+        <div class="pkg-d">For brands ready to increase reach and engagement.</div>
+        <ul>
+          <li>15 Reels</li><li>Community Replies</li>
+          <li>15 Static Posts</li><li>Stories + Hashtag Strategy</li>
+          <li>Instagram + Facebook Management</li><li>1 Ads Campaign</li>
+          <li>Google Business Profile Setup / Management</li><li>1&ndash;2 Influencer Shoots</li>
+        </ul>
+        <div class="pkg-f"><a href="#contact" class="btn" data-pkg="Growth" style="color:var(--green);border-color:var(--green)">Choose Growth</a></div>
+      </article>
+      <article class="pkg rv">
+        <div class="pkg-h"><h3>PREMIUM</h3><div class="price">&#8377;30,000</div></div>
+        <div class="pkg-d">For businesses seeking an integrated digital presence.</div>
+        <ul>
+          <li>25 Reels</li><li>Stories + Hashtag Strategy</li>
+          <li>25 Static Posts</li><li>3 Ads Campaigns</li>
+          <li>Instagram + Facebook + YouTube Management</li><li>3&ndash;4 Influencer Shoots</li>
+          <li>WhatsApp Business Setup</li><li>3&ndash;4 Page Website</li>
+          <li>Google Business Profile Setup / Management</li><li>Automation Setup</li>
+          <li>Community Replies</li>
+        </ul>
+        <div class="pkg-f"><a href="#contact" class="btn" data-pkg="Premium" style="color:var(--green);border-color:var(--green)">Choose Premium</a></div>
+      </article>
+    </div>
+    <div class="note rv"><b>PLEASE NOTE</b>Advertising budget, influencer fees, website domain/hosting and third-party subscription charges (if applicable) are separate unless specifically agreed in writing. Deliverable timelines and campaign details will be confirmed before work begins.</div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+
+<!-- WHY -->
+<section class="sec light">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="caps">Why Monarch</span>
+      <h2 style="color:var(--green)">Premium work, without the guesswork.</h2>
+    </div>
+    <div class="why rv">
+      <div><span class="n">01</span><h4>Clear deliverables</h4><p>You know exactly how many reels, posts and campaigns you get before work begins.</p></div>
+      <div><span class="n">02</span><h4>Consistent execution</h4><p>A steady posting rhythm and daily community replies, so your brand never goes quiet.</p></div>
+      <div><span class="n">03</span><h4>Integrated growth</h4><p>Content, Google presence, ads and automation working together as one system.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <div class="frame rv">
+      <h2>Your brand. Our creative partnership.</h2>
+      <p>Tell us about your business. We will recommend the right package and confirm timelines before work begins.</p>
+      <a href="#contact" class="btn fill">Start a Conversation</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec cream" id="contact">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="caps">Contact</span>
+      <h2 style="color:var(--green)">Let us build something with intent.</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="c-info rv">
+        <p>Share a few details and we will get back to you with a clear recommendation. No obligation.</p>
+        <div class="c-item"><span>WhatsApp</span><a href="https://wa.me/919341325578" target="_blank" rel="noopener">+91 93413 25578</a><a href="https://wa.me/917766966005" target="_blank" rel="noopener" style="display:block;margin-top:2px">+91 77669 66005</a></div>
+        <div class="c-item"><span>Email</span><a href="mailto:monarchmedia.in@gmail.com">monarchmedia.in@gmail.com</a></div>
+        <div class="c-item"><span>Instagram</span><a href="https://www.instagram.com/monarch_media.in" target="_blank" rel="noopener">@monarch_media.in</a></div>
+      </div>
+      <form id="form" class="rv" novalidate>
+        <div class="f2">
+          <div><label for="name">Name</label><input id="name" required placeholder="Your name"></div>
+          <div><label for="phone">WhatsApp number</label><input id="phone" required placeholder="+91"></div>
+        </div>
+        <div class="f2">
+          <div><label for="biz">Business name</label><input id="biz" placeholder="Your business"></div>
+          <div><label for="pkg">Package</label>
+            <select id="pkg"><option>Not sure yet</option><option>Starter</option><option>Growth</option><option>Premium</option></select>
+          </div>
+        </div>
+        <div><label for="msg">Message</label><textarea id="msg" placeholder="Tell us about your business and goals"></textarea></div>
+        <div><label for="waNum">Send enquiry to</label><select id="waNum"><option value="919341325578">+91 93413 25578</option><option value="917766966005">+91 77669 66005</option></select></div><button type="submit" class="btn fill" style="justify-self:start">Send Enquiry</button>
+        <div class="ok" id="ok">Thank you. Your enquiry is opening in WhatsApp so we can reply quickly.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="logo"><b>MONARCH</b><span>MEDIA</span></div>
+        <p>Strategic content. Stronger presence. Measurable growth.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <a href="#about">About</a><a href="#services">Services</a><a href="#packages">Packages</a>
+      </div>
+      <div>
+        <h5>Connect</h5>
+        <a href="mailto:monarchmedia.in@gmail.com">Email</a><a href="https://www.instagram.com/monarch_media.in" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="f-bot"><span>&copy; 2026 Monarch Media</span><span>Build with intent</span></div>
+  </div>
+</footer>
+
+<div class="wa-wrap" id="waWrap"><div class="wa-menu" id="waMenu"><a href="https://wa.me/919341325578" target="_blank" rel="noopener">+91 93413 25578</a><a href="https://wa.me/917766966005" target="_blank" rel="noopener">+91 77669 66005</a></div><button class="wa" id="waFloat" aria-label="Chat on WhatsApp" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15l-.3-.2-3 .9.9-2.9-.2-.3A8.1 8.1 0 0 1 12.04 3.8zm-3 4.1c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5z"/></svg></button></div>
+
+<script>
+  // WhatsApp number for enquiries. Replace with the business number.
+
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('solid',scrollY>40)});
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){burger.classList.toggle('open');menu.classList.toggle('open')});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){burger.classList.remove('open');menu.classList.remove('open')})});
+
+  // reveal on scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  // package buttons preselect package
+  document.querySelectorAll('[data-pkg]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('pkg').value=b.dataset.pkg})});
+
+  // WhatsApp chooser (both numbers equal)
+  var waFloat=document.getElementById('waFloat'), waMenu=document.getElementById('waMenu');
+  waFloat.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=waMenu.classList.toggle('open');
+    waFloat.setAttribute('aria-expanded',open?'true':'false');
+  });
+  document.addEventListener('click',function(e){
+    if(!waMenu.contains(e.target)&&e.target!==waFloat&&!waFloat.contains(e.target)){
+      waMenu.classList.remove('open'); waFloat.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // form -> WhatsApp
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('name').value.trim(),p=document.getElementById('phone').value.trim();
+    if(!n||!p){alert('Please add your name and WhatsApp number.');return}
+    var t="Hello Monarch Media,%0A%0AName: "+encodeURIComponent(n)+"%0AWhatsApp: "+encodeURIComponent(p)+
+      "%0ABusiness: "+encodeURIComponent(document.getElementById('biz').value)+
+      "%0APackage: "+encodeURIComponent(document.getElementById('pkg').value)+
+      "%0AMessage: "+encodeURIComponent(document.getElementById('msg').value);
+    document.getElementById('ok').style.display='block';
+    var to=document.getElementById("waNum").value;
+    window.open("https://wa.me/"+to+"?text="+t,"_blank");
+  });
+</script>
+</body>
+</html>
